@@ -1,0 +1,17 @@
+restaurar todos los paréntesis descartados en las siguientes expresiones:
+
+x x x x
+λx.x λy.y
+λx.(x λy.y x x) x
+
+
+
+1) (((x x) x) x)
+
+2) (λx.(x (λy.y)))
+
+Por qué: Aplicando la segunda regla, el primer $\lambda x.$ "atrapa" todo lo que 
+tiene a su derecha como su cuerpo. Por lo tanto, el cuerpo de lambda x. es x lambda y.y. A su vez, el lambda y. 
+también se extiende hasta el final, quedando el y dentro de su propio cuerpo
+
+(λx.((x (λy.((y x) x))) x))

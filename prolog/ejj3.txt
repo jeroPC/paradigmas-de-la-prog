@@ -1,0 +1,9 @@
+Para las siguientes expresiones lambda:
+
+Identificar las ocurrencias de variables libres y ligadas.
+Reducir a su forma normal aplicando las reglas alfa, beta y eta, utilizando orden normal y
+orden aplicativo, y comparar los resultados.
+
+
+( λx.( ( λ y.y ) x ) ) z
+( λx.λy.x y ) ( z y )
