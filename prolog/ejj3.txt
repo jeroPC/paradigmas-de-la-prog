@@ -5,5 +5,26 @@ Reducir a su forma normal aplicando las reglas alfa, beta y eta, utilizando orde
 orden aplicativo, y comparar los resultados.
 
 
-( λx.( ( λ y.y ) x ) ) z
-( λx.λy.x y ) ( z y )
+( λx.( ( λ y.y ) x ) ) z --> ligado λ y.y     λx x  z libre
+
+
+Tenemos la función externa $\lambda x$, y justo a su derecha está el argumento $z$ esperando para entrar.El $\lambda x$ toma a la $z$.Al hacerlo, el $\lambda x$ cumplió su propósito y desaparece.
+La $z$ viaja hacia adentro del cuerpo de la función y reemplaza a todas las $x$ que encuentre.
+
+queda  (λ y.y ) z ---> pasa lo mismo λy. toma a z, z viaja adetnro del cuerpo haciendo que y se transforme en z
+quedando : z
+
+( λx.λy.x y ) ( z y ) --> λx.x   λy.y. ligadas zy libres 
+
+paso a conversion ( λx.λw.x w ) ( z y ) entra y 
+Paso 2: beta-reducción
+Ahora sí, el lambda x se come el paquete entero (z y) de forma segura. El lambda x desaparece y reemplazamos la x.
+ lambda w.(zy)  w
+    λw .(z y) w opciona usar eta
+
+
+Paso 3: $\eta$-reducción (opcional pero elegante)
+Llegamos a     lambda w. (Algo) w.   Como la w solo entra y se pasa al final sin interactuar con el interior de (z  y) podemos simplificar la función y eliminar la w
+    queda z y
+  
+
