@@ -1,0 +1,34 @@
+ ((λx.(x y)) ((λy.(y y)) z))
+
+(((λx.(λy.(y x))) a) b)
+
+
+(λx.(λy.(y x))) a b
+
+
+aplicacion de beta redex
+
+(λx.(λu.u) (λv.x v)) ((λt.t t) w)
+=β (λu.u) (λv.(λt.t t) w v)
+=β λv.(λt.t t) w v
+=β λv.w w v
+
+
+
+
+(λx y.y x) y a
+=α (λx z.z x) y a Obs: Es obligatorio para evitar que y se ligue al entrar
+=β (λz.z y) a
+=β a y
+
+
+
+5.3. Call-by-value
+Consiste en ir reduciendo siempre la β-redex más interna desde la izquierda y que no esté ubicada
+dentro de una abstracción lambda. Ejemplo:
+ (λu.u (λt.t) ((λy.y) u)) ((λz.z) x)
+=β (λu.u (λt.t) ((λy.y) u)) x
+=β x (λt.t) ((λy.y) x)
+=β x (λt.t) x
+
+Aunque una expresión lambda tenga forma normal, esta estrategia no siempre permite llegar a ella.
